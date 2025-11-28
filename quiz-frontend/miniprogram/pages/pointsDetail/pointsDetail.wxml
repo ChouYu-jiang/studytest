@@ -1,0 +1,56 @@
+<!--pages/pointsDetail/pointsDetail.wxml-->
+<view class="container">
+  <view class="header-card">
+    <text class="title">积分明细</text>
+    <text class="subtitle">追踪积分去向，掌握成长节奏</text>
+  </view>
+
+  <view class="summary-row">
+    <view class="summary-card">
+      <text class="summary-label">累计获得</text>
+      <text class="summary-value earn">{{totalEarn}}</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">累计消耗</text>
+      <text class="summary-value consume">{{totalConsume}}</text>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="detail-columns">
+      <view class="detail-column">
+        <text class="column-title">积分增加</text>
+        <view class="detail-card" wx:for="{{pointsList}}" wx:key="id" wx:if="{{item.type === 'EARN'}}">
+          <text class="detail-source">{{item.description || '积分变动'}}</text>
+          <view class="detail-points earn">
+            +{{item.points}}
+          </view>
+          <view class="detail-meta">
+            <text class="detail-type">获得</text>
+            <text class="detail-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="empty-tip" wx:if="{{!hasEarnRecords}}">
+          暂无记录
+        </view>
+      </view>
+
+      <view class="detail-column">
+        <text class="column-title">积分减少</text>
+        <view class="detail-card" wx:for="{{pointsList}}" wx:key="id" wx:if="{{item.type === 'CONSUME'}}">
+          <text class="detail-source">{{item.description || '积分变动'}}</text>
+          <view class="detail-points consume">
+            -{{item.points}}
+          </view>
+          <view class="detail-meta">
+            <text class="detail-type">消耗</text>
+            <text class="detail-time">{{item.createdAt}}</text>
+          </view>
+        </view>
+        <view class="empty-tip" wx:if="{{!hasConsumeRecords}}">
+          暂无记录
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

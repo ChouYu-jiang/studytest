@@ -1,0 +1,261 @@
+/* pages/quiz/quiz.wxss */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40rpx 30rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* 难度选择页面样式 */
+.difficulty-select {
+  padding-top: 60rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.difficulty-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+  width: 100%;
+}
+
+.difficulty-row {
+  display: flex;
+  gap: 24rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.difficulty-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 48rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  flex: none;
+  width: 320rpx;
+  height: 320rpx;
+  box-sizing: border-box;
+}
+
+.difficulty-item:active {
+  transform: scale(0.98);
+}
+
+.difficulty-item.easy {
+  border-left: 8rpx solid #4caf50;
+}
+
+.difficulty-item.normal {
+  border-left: 8rpx solid #2196f3;
+}
+
+.difficulty-item.hard {
+  border-left: 8rpx solid #f44336;
+}
+
+.difficulty-item.hell {
+  border-left: 8rpx solid #6a1b9a;
+}
+
+.difficulty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.difficulty-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.difficulty-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.teacher-section {
+  margin-top: 40rpx;
+}
+
+.manage-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  padding: 24rpx;
+}
+
+.manage-btn::after {
+  border: none;
+}
+
+/* 答题页面样式 */
+.quiz-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quiz-header {
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  width: 100%;
+  max-width: 680rpx;
+}
+
+.difficulty-badge {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 10rpx 32rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.progress-section {
+  width: 100%;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #8e9eff 0%, #5761c8 100%);
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}
+
+.quiz-wrapper {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.quiz-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 680rpx;
+  min-height: 640rpx;
+  box-sizing: border-box;
+}
+
+.question-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+  line-height: 1.6;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.option-item:active {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.option-label {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background: #2196f3;
+  color: #fff;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+}
+
+.loading-text {
+  text-align: center;
+  color: #666;
+  font-size: 28rpx;
+  padding: 100rpx 0;
+}
+
+.stop-footer {
+  margin-top: 30rpx;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.stop-btn {
+  border: none;
+  background: #ff7043;
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  padding: 20rpx 80rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 112, 67, 0.4);
+}
+
+.stop-btn::after {
+  border: none;
+}

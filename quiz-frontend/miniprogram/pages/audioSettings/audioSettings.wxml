@@ -1,0 +1,36 @@
+<view class="settings-page">
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">背景音乐</text>
+      <switch checked="{{settings.bgmEnabled}}" bindchange="toggleBgm"></switch>
+    </view>
+    <view class="slider-row">
+      <text class="slider-label">音量</text>
+      <text class="slider-value">{{bgmSlider}}%</text>
+    </view>
+    <slider min="0" max="100" step="1" value="{{bgmSlider}}" bindchange="onBgmVolumeChange" disabled="{{!settings.bgmEnabled}}"></slider>
+  </view>
+
+  <view class="section">
+    <text class="section-title">背景音乐曲目</text>
+    <radio-group class="track-group" bindchange="onTrackChange">
+      <label class="track-row" wx:for="{{tracks}}" wx:key="id">
+        <radio value="{{item.id}}" checked="{{item.id === settings.bgmTrack}}" color="#5c6ac4" />
+        <view class="track-info">
+          <text class="track-name">{{item.name}}</text>
+          <text class="track-desc">{{item.desc}}</text>
+        </view>
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="section">
+    <view class="slider-row">
+      <text class="section-title">答题音效</text>
+      <text class="slider-value">{{sfxSlider}}%</text>
+    </view>
+    <slider min="0" max="100" step="1" value="{{sfxSlider}}" bindchange="onSfxVolumeChange"></slider>
+    <text class="section-tip">正确/错误提示音效都会受此音量影响</text>
+  </view>
+</view>
+

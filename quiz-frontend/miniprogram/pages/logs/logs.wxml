@@ -1,0 +1,6 @@
+<view style="padding: 50rpx; font-size: 36rpx; background-color: #f0f0f0;">
+    <text>这是登录页面，如果看到此文字，则 WXML 正常。</text>
+    
+    <button bindtap="handleStudentLogin">我是学生</button>
+    <button bindtap="handleTeacherLogin" style="margin-top: 20rpx;">我是教师</button>
+</view>

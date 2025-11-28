@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="title">注册新账号</view>
+
+  <view class="role-switch">
+    <view class="role-item {{role === 'student' ? 'active' : ''}}" bindtap="switchRole" data-role="student">我是学生</view>
+    <view class="role-item {{role === 'teacher' ? 'active' : ''}}" bindtap="switchRole" data-role="teacher">我是教师</view>
+  </view>
+
+  <view class="form-area">
+    <view class="input-group">
+      <text class="label">账号</text>
+      <input class="input"
+             placeholder="请输入账号"
+             value="{{username}}"
+             bindinput="onUsernameInput"
+             confirm-type="next" />
+    </view>
+    <view class="input-group">
+      <text class="label">密码</text>
+      <input class="input"
+             password="true"
+             placeholder="请输入密码"
+             value="{{password}}"
+             bindinput="onPasswordInput"
+             confirm-type="next" />
+    </view>
+    <view class="input-group">
+      <text class="label">确认密码</text>
+      <input class="input"
+             password="true"
+             placeholder="请再次输入密码"
+             value="{{confirmPassword}}"
+             bindinput="onConfirmPasswordInput"
+             confirm-type="done"
+             bindconfirm="handleRegister" />
+      <view class="error-tip" wx:if="{{passwordError}}">{{passwordError}}</view>
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <button class="btn-register" bindtap="handleRegister" disabled="{{loading}}">
+      <block wx:if="{{loading}}">注册中...</block>
+      <block wx:else>注 册</block>
+    </button>
+    <view class="back-login" bindtap="goToLogin">已有账号？立即登录</view>
+  </view>
+</view>
+

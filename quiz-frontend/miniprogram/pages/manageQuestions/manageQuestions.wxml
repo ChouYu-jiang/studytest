@@ -1,0 +1,110 @@
+<!--pages/manageQuestions/manageQuestions.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">题库管理</text>
+    <button class="add-btn" bindtap="showAddQuestion">+ 添加题目</button>
+  </view>
+
+  <!-- 难度切换 -->
+  <view class="difficulty-tabs">
+    <view class="tab-item {{currentDifficulty === item ? 'active' : ''}}" 
+          wx:for="{{difficulties}}" 
+          wx:key="*this"
+          data-difficulty="{{item}}"
+          bindtap="switchDifficulty">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 题目列表 -->
+  <view class="questions-list">
+    <view class="question-item" wx:for="{{filteredQuestions}}" wx:key="id">
+      <view class="question-content">
+        <text class="question-title">{{item.title}}</text>
+        <view class="question-options">
+          <text>A: {{item.optionA}}</text>
+          <text>B: {{item.optionB}}</text>
+          <text>C: {{item.optionC}}</text>
+          <text>D: {{item.optionD}}</text>
+        </view>
+        <text class="question-answer">正确答案: {{item.answer}}</text>
+      </view>
+      <view class="question-actions">
+        <button class="edit-btn" data-question="{{item}}" bindtap="showEditQuestion">编辑</button>
+        <button class="delete-btn" data-id="{{item.id}}" bindtap="deleteQuestion">删除</button>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{filteredQuestions.length === 0}}">
+      该难度暂无题目
+    </view>
+  </view>
+
+  <!-- 添加/编辑题目弹窗 -->
+  <view class="modal" wx:if="{{showAddModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{editingQuestion ? '编辑题目' : '添加题目'}}</text>
+        <text class="close-btn" bindtap="closeModal">×</text>
+      </view>
+
+      <view class="form">
+        <view class="form-item">
+          <text class="label">题目内容</text>
+          <textarea class="input" placeholder="请输入题目" value="{{formData.title}}" 
+                    data-field="title" bindinput="onInput" maxlength="500"></textarea>
+        </view>
+
+        <view class="form-item">
+          <text class="label">选项A</text>
+          <input class="input" placeholder="请输入选项A" value="{{formData.optionA}}" 
+                 data-field="optionA" bindinput="onInput" maxlength="200"/>
+        </view>
+
+        <view class="form-item">
+          <text class="label">选项B</text>
+          <input class="input" placeholder="请输入选项B" value="{{formData.optionB}}" 
+                 data-field="optionB" bindinput="onInput" maxlength="200"/>
+        </view>
+
+        <view class="form-item">
+          <text class="label">选项C</text>
+          <input class="input" placeholder="请输入选项C" value="{{formData.optionC}}" 
+                 data-field="optionC" bindinput="onInput" maxlength="200"/>
+        </view>
+
+        <view class="form-item">
+          <text class="label">选项D</text>
+          <input class="input" placeholder="请输入选项D" value="{{formData.optionD}}" 
+                 data-field="optionD" bindinput="onInput" maxlength="200"/>
+        </view>
+
+        <view class="form-item">
+          <text class="label">正确答案</text>
+          <picker mode="selector" range="{{['A', 'B', 'C', 'D']}}" 
+                  value="{{answerIndex}}" bindchange="onAnswerChange">
+            <view class="picker-view">
+              <text>{{formData.answer || '请选择正确答案'}}</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item">
+          <text class="label">难度</text>
+          <picker mode="selector" range="{{difficulties}}" 
+                  value="{{difficultyIndex}}" bindchange="onDifficultyChange">
+            <view class="picker-view">
+              <text>{{formData.difficulty}}</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-actions">
+          <button class="cancel-btn" bindtap="closeModal">取消</button>
+          <button class="save-btn" bindtap="saveQuestion">保存</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

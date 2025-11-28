@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/active/active",
+    "pages/quiz/quiz",
+    "pages/user/user",
+    "pages/deleteAccount/deleteAccount",
+    "pages/editProfile/editProfile",
+    "pages/manageQuestions/manageQuestions",
+    "pages/pointsDetail/pointsDetail",
+    "pages/pointsMall/pointsMall",
+    "pages/continuousQuiz/continuousQuiz",
+    "pages/perfectChallenge/perfectChallenge",
+    "pages/achievements/achievements",
+    "pages/manageAchievements/manageAchievements",
+    "pages/manageProducts/manageProducts",
+    "pages/audioSettings/audioSettings",
+    "pages/checkinCalendar/checkinCalendar",
+    "pages/aiChat/aiChat",
+    "pages/chat/chat"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "知识问答",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#0099ff",
+    "list": [
+      {
+        "pagePath": "pages/active/active",
+        "text": "活动",
+        "iconPath": "images/tab_activity.png",
+        "selectedIconPath": "images/tab_activity_selected.png"
+      },
+      {
+        "pagePath": "pages/quiz/quiz",
+        "text": "答题",
+        "iconPath": "images/tab_quiz.png",
+        "selectedIconPath": "images/tab_quiz_selected.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tab_user.png",
+        "selectedIconPath": "images/tab_user_selected.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

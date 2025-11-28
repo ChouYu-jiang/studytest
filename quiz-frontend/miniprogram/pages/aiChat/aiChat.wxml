@@ -1,0 +1,28 @@
+<view class="chat-container">
+  <scroll-view class="chat-history" scroll-y="true" scroll-with-animation="true" scroll-top="{{scrollTop}}">
+    <view class="empty-hint" wx:if="{{!messages.length}}">
+      <text>描述你遇到的题目或困惑，AI 将为你解析。</text>
+    </view>
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="chat-item {{item.role}}">
+        <text class="bubble">{{item.content}}</text>
+      </view>
+    </block>
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <textarea
+      class="question-input"
+      placeholder="请输入题目、错题或学习疑问"
+      value="{{inputValue}}"
+      auto-height="true"
+      show-confirm-bar="false"
+      disabled="{{loading}}"
+      bindinput="onInput"
+    ></textarea>
+    <button class="send-btn" bindtap="sendMessage" loading="{{loading}}" disabled="{{loading}}">
+      发送
+    </button>
+  </view>
+</view>

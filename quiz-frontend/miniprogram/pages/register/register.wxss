@@ -1,0 +1,110 @@
+/* pages/register/register.wxss */
+.container {
+  padding: 40rpx;
+  background-color: #f5f5f5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-top: 60rpx;
+  margin-bottom: 60rpx;
+  color: #333;
+}
+
+/* 身份切换 */
+.role-switch {
+  display: flex;
+  background-color: #e0e0e0;
+  border-radius: 40rpx;
+  padding: 8rpx;
+  margin-bottom: 60rpx;
+}
+
+.role-item {
+  padding: 16rpx 60rpx;
+  font-size: 30rpx;
+  border-radius: 32rpx;
+  color: #666;
+}
+
+.role-item.active {
+  background-color: #fff;
+  color: #007aff;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+/* 表单 */
+.form-area {
+  width: 100%;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+
+.input-group {
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.input {
+  border: 2rpx solid #eee;
+  padding: 24rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 88rpx;
+  line-height: 1.4;
+}
+
+.input:focus {
+  border-color: #007aff;
+}
+
+.error-tip {
+  color: #e64340;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  padding-left: 4rpx;
+}
+
+/* 按钮 */
+.btn-area {
+  width: 100%;
+  margin-top: 60rpx;
+}
+
+.btn-register {
+  background-color: #007aff;
+  color: #fff;
+  border-radius: 40rpx;
+  margin-bottom: 30rpx;
+  font-size: 32rpx;
+}
+
+.btn-register[disabled] {
+  background-color: #ccc;
+  color: #999;
+}
+
+.back-login {
+  text-align: center;
+  color: #007aff;
+  font-size: 28rpx;
+  padding: 20rpx;
+}
+

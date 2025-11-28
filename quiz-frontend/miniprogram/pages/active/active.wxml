@@ -1,0 +1,78 @@
+<!--pages/active/active.wxml-->
+<view class="container">
+  <view class="hero-card">
+    <block wx:if="{{userInfo}}">
+      <view class="hero-top">
+        <view class="hero-avatar">👤</view>
+        <view class="hero-info">
+          <text class="hero-greet">欢迎回来，{{userInfo.nickName || userInfo.username}}</text>
+          <text class="hero-sub">当前积分 · {{userInfo.totalPoints || 0}}</text>
+        </view>
+        <view class="hero-chip">已登录</view>
+      </view>
+      <view class="hero-bottom">
+        <text class="hero-desc">参与每日活动获取更多奖励</text>
+        <text class="hero-points">{{userInfo.totalPoints || 0}} 积分</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="hero-top">
+        <view class="hero-avatar">🔐</view>
+        <view class="hero-info">
+          <text class="hero-greet">欢迎来到活动中心</text>
+          <text class="hero-sub">登录后可解锁全部活动</text>
+        </view>
+        <button class="hero-login-btn" bindtap="goToLogin">立即登录</button>
+      </view>
+      <view class="hero-bottom">
+        <text class="hero-desc">签到、答题、挑战均可获取积分</text>
+        <text class="hero-points">登录查看更多</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-card">
+      <text class="stat-label">当前积分</text>
+      <text class="stat-value">{{userInfo ? (userInfo.totalPoints || 0) : '--'}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">连续答题</text>
+      <text class="stat-value">{{activities[1] ? (activities[1].consecutiveDays || 0) : 0}}天</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">今日签到</text>
+      <text class="stat-value small">{{activities[0] ? activities[0].status : '进行中'}}</text>
+    </view>
+    <view class="stat-card highlight">
+      <text class="stat-label">签到天数</text>
+      <text class="stat-value">{{checkinStats.continuousCheckinDays || 0}} 天</text>
+    </view>
+  </view>
+
+  <view class="activities-section">
+    <text class="section-title">积分活动</text>
+    <view class="activities-list">
+      <view class="activity-card {{item.hasCompleted ? 'completed' : ''}}" wx:for="{{activities}}" wx:key="id" data-activity="{{item}}" bindtap="joinActivity">
+        <view class="activity-header">
+          <view class="activity-icon">{{item.icon}}</view>
+          <view class="activity-title-box">
+            <text class="activity-title">{{item.title}}</text>
+            <text class="activity-desc">{{item.desc}}</text>
+          </view>
+          <text class="activity-badge {{item.hasCompleted ? 'badge-gray' : ''}}">{{item.hasCompleted ? '已完成' : '进行中'}}</text>
+        </view>
+        <view class="activity-body">
+          <view class="activity-meta">
+            <text class="activity-meta-label">奖励</text>
+            <text class="activity-points">+{{item.points}} 积分</text>
+          </view>
+          <text class="consecutive-days" wx:if="{{item.type === 'CONTINUOUS_QUIZ' && item.consecutiveDays > 0}}">
+            已连续{{item.consecutiveDays}}天
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

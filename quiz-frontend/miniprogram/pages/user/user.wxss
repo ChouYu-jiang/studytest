@@ -1,0 +1,196 @@
+/* pages/user/user.wxss */
+
+/* === 1. 顶部信息模块样式 === */
+.info-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-detail {
+  flex-grow: 1;
+}
+
+.nickname {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 10rpx;
+}
+
+.meta-text {
+  margin-right: 20rpx;
+}
+
+.meta-role {
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: white;
+}
+
+/* 角色颜色区分 */
+.role-teacher {
+  background-color: #2196f3; /* 蓝色 */
+}
+.role-student {
+  background-color: #4caf50; /* 绿色 */
+}
+
+.achievement-points {
+  margin-top: 10rpx;
+  padding: 10rpx 0;
+  font-size: 30rpx;
+  color: #ff9800; /* 橙色突出显示积分 */
+  font-weight: bold;
+}
+
+.points-label {
+  font-weight: normal;
+  color: #555;
+  font-size: 28rpx;
+}
+
+.stats-panel {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 30rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #f0f0f0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.stats-item {
+  flex: 1;
+  min-width: 0;
+  background: #f7f9ff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: inset 0 0 0 1rpx rgba(83, 64, 255, 0.08);
+}
+
+.stats-item:active {
+  opacity: 0.85;
+}
+
+.stats-label {
+  display: block;
+  font-size: 24rpx;
+  color: #7b84b2;
+}
+
+.stats-value {
+  display: block;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #2c2f63;
+  margin: 8rpx 0;
+}
+
+.stats-tip {
+  font-size: 22rpx;
+  color: #9da4c7;
+}
+
+
+/* === 2. 中间功能区样式 === */
+.middle-section {
+  padding: 0;
+  margin: 0;
+  background: #fff;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: #fff;
+}
+
+.function-item:active {
+  background: #f5f5f5;
+}
+
+.function-item:last-child {
+  border-bottom: none;
+}
+
+.function-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 60rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.function-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.function-arrow {
+  font-size: 28rpx;
+  color: #999;
+}
+
+
+/* === 3. 底部操作按钮样式 === */
+.action-section {
+  padding: 30rpx;
+  margin-top: 20rpx; /* 与中间预留区保持距离 */
+}
+
+.action-button {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.edit-button {
+  background-color: #f7f7f7;
+  color: #333;
+  border: 1px solid #e0e0e0;
+}
+
+/* 退出登录按钮样式 (红底白字) */
+.logout-button {
+  background-color: #e64340; /* 醒目的红色 */
+  color: white;
+  font-weight: bold;
+  border: none;
+}
+
+.delete-button {
+  background-color: #fff1f0;
+  color: #d93025;
+  border: 1rpx solid #ffb3ad;
+  font-weight: bold;
+}

@@ -1,0 +1,58 @@
+<!--pages/perfectChallenge/perfectChallenge.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">全对挑战</text>
+    <text class="subtitle">答对3题即可获得10积分</text>
+    <text class="progress">第 {{currentQuestionIndex + 1}} / {{questions.length}} 题</text>
+  </view>
+
+  <view class="challenge-area">
+    <view class="challenge-wrapper" wx:if="{{questions.length > 0 && !showResult}}">
+      <view class="quiz-card">
+        <view class="question-title">
+          <text>{{questions[currentQuestionIndex].title}}</text>
+        </view>
+
+        <view class="options-list">
+          <view class="option-item" 
+                data-option="A" bindtap="selectOption">
+            <text class="option-label">A</text>
+            <text>{{questions[currentQuestionIndex].optionA}}</text>
+          </view>
+          <view class="option-item" 
+                data-option="B" bindtap="selectOption">
+            <text class="option-label">B</text>
+            <text>{{questions[currentQuestionIndex].optionB}}</text>
+          </view>
+          <view class="option-item" 
+                data-option="C" bindtap="selectOption">
+            <text class="option-label">C</text>
+            <text>{{questions[currentQuestionIndex].optionC}}</text>
+          </view>
+          <view class="option-item" 
+                data-option="D" bindtap="selectOption">
+            <text class="option-label">D</text>
+            <text>{{questions[currentQuestionIndex].optionD}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="challenge-wrapper" wx:if="{{showResult}}">
+      <view class="result-card">
+        <view class="result-icon">{{allCorrect ? '🎉' : '😔'}}</view>
+        <text class="result-title">{{allCorrect ? '挑战成功！' : '挑战失败'}}</text>
+        <text class="result-desc">
+          {{allCorrect ? '恭喜全对！获得10积分！' : '您答对了 ' + correctCount + ' / ' + totalCount + ' 题'}}
+        </text>
+        <view class="result-actions">
+          <button class="action-btn retry-btn" bindtap="retry">再挑战一次</button>
+          <button class="action-btn back-btn" bindtap="goBack">返回</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-text" wx:if="{{questions.length === 0 && !showResult}}">正在加载题目...</view>
+  </view>
+</view>
+

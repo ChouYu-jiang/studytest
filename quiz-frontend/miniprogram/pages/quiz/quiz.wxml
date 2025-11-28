@@ -1,0 +1,96 @@
+<!--pages/quiz/quiz.wxml-->
+<view class="container">
+  <!-- 难度选择页面 -->
+  <block wx:if="{{showDifficultySelect}}">
+    <view class="difficulty-select">
+      <view class="header">
+        <text class="title">选择难度</text>
+        <text class="subtitle">选择适合你的难度开始答题</text>
+      </view>
+
+      <view class="difficulty-grid">
+        <view class="difficulty-row">
+          <view class="difficulty-item easy" data-difficulty="简单" bindtap="selectDifficulty">
+            <view class="difficulty-icon">🌱</view>
+            <text class="difficulty-name">简单</text>
+            <text class="difficulty-desc">适合初学者</text>
+          </view>
+
+          <view class="difficulty-item normal" data-difficulty="一般" bindtap="selectDifficulty">
+            <view class="difficulty-icon">📚</view>
+            <text class="difficulty-name">一般</text>
+            <text class="difficulty-desc">中等难度</text>
+          </view>
+        </view>
+
+        <view class="difficulty-row">
+          <view class="difficulty-item hard" data-difficulty="困难" bindtap="selectDifficulty">
+            <view class="difficulty-icon">🔥</view>
+            <text class="difficulty-name">困难</text>
+            <text class="difficulty-desc">挑战高难度</text>
+          </view>
+
+          <view class="difficulty-item hell" data-difficulty="地狱" bindtap="selectDifficulty">
+            <view class="difficulty-icon">👹</view>
+            <text class="difficulty-name">地狱</text>
+            <text class="difficulty-desc">终极炼狱模式</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 教师权限：更新题库按钮 -->
+      <block wx:if="{{userRole === 'teacher'}}">
+        <view class="teacher-section">
+          <button class="manage-btn" bindtap="goToManageQuestions">更新题库</button>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- 答题页面 -->
+  <block wx:else>
+    <view class="quiz-stage">
+      <view class="quiz-header">
+        <text class="difficulty-badge">{{difficulty}}</text>
+        <view class="progress-section">
+          <text class="progress-text">第 {{currentQuestionIndex + 1}} / {{questions.length}} 题</text>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{progressFillWidth}};"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="quiz-wrapper">
+        <view class="quiz-card" wx:if="{{questions.length > 0}}">
+          <view class="question-title">
+            <text>{{currentQuestionIndex + 1}}. {{questions[currentQuestionIndex].title}}</text>
+          </view>
+
+          <view class="options-list">
+            <view class="option-item" data-option="A" bindtap="selectOption">
+              <text class="option-label">A</text>
+              <text>{{questions[currentQuestionIndex].optionA}}</text>
+            </view>
+            <view class="option-item" data-option="B" bindtap="selectOption">
+              <text class="option-label">B</text>
+              <text>{{questions[currentQuestionIndex].optionB}}</text>
+            </view>
+            <view class="option-item" data-option="C" bindtap="selectOption">
+              <text class="option-label">C</text>
+              <text>{{questions[currentQuestionIndex].optionC}}</text>
+            </view>
+            <view class="option-item" data-option="D" bindtap="selectOption">
+              <text class="option-label">D</text>
+              <text>{{questions[currentQuestionIndex].optionD}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="loading-text" wx:else>正在加载题目...</view>
+      </view>
+
+      <view class="stop-footer">
+        <button class="stop-btn" bindtap="stopQuiz">终止答题</button>
+      </view>
+    </view>
+  </block>
+</view>

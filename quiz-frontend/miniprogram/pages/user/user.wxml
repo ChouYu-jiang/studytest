@@ -1,0 +1,87 @@
+<view class="info-card">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/male.png'}}"></image>
+    <view class="info-detail">
+        <text class="nickname">{{userInfo.nickName || '未设置昵称'}}</text>
+        
+        <view class="meta-row">
+            <text class="meta-text">账号：{{userInfo.username}}</text>
+            <text class="meta-role role-{{userInfo.role === 'teacher' ? 'teacher' : 'student'}}">{{userInfo.role === 'teacher' ? '教师' : '学生'}}</text>
+        </view>
+
+        <view class="achievement-points">
+            <text class="points-label">积分：</text>
+            <text class="points-value">{{userInfo.totalPoints || 0}}</text>
+        </view>
+    </view>
+</view>
+
+<view class="stats-panel" wx:if="{{statsLoaded}}">
+        <view class="stats-item">
+        <text class="stats-label">连续签到</text>
+        <text class="stats-value">{{userStats.continuousCheckinDays || 0}} 天</text>
+            <text class="stats-tip">记录实时刷新</text>
+    </view>
+    <view class="stats-item" bindtap="openCheckinCalendar">
+        <text class="stats-label">累计签到</text>
+        <text class="stats-value">{{userStats.totalCheckinDays || 0}} 天</text>
+            <text class="stats-tip">点击查看日历 / 补签</text>
+    </view>
+    <view class="stats-item" bindtap="toggleStudyUnit">
+        <text class="stats-label">累计学习</text>
+        <text class="stats-value">{{studyDisplay.value}}{{studyDisplay.unit}}</text>
+        <text class="stats-tip">点击切换单位</text>
+    </view>
+</view>
+
+<view class="middle-section">
+    <view class="function-item" bindtap="goToAchievements">
+        <text class="function-icon">🏅</text>
+        <text class="function-text">成就展示</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" wx:if="{{userInfo.role === 'teacher'}}" bindtap="goToManageAchievements">
+        <text class="function-icon">🛠</text>
+        <text class="function-text">成就管理</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" wx:if="{{userInfo.role === 'teacher'}}" bindtap="goToManageProducts">
+        <text class="function-icon">📦</text>
+        <text class="function-text">商品管理</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToPointsDetail">
+        <text class="function-icon">📊</text>
+        <text class="function-text">积分明细</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToAiChat">
+        <text class="function-icon">🤖</text>
+        <text class="function-text">AI答疑助手</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToAudioSettings">
+        <text class="function-icon">🎵</text>
+        <text class="function-text">音乐与音效</text>
+        <text class="function-arrow">></text>
+    </view>
+    <view class="function-item" bindtap="goToPointsMall">
+        <text class="function-icon">🛒</text>
+        <text class="function-text">积分商城</text>
+        <text class="function-arrow">></text>
+    </view>
+</view>
+
+
+<view class="action-section">
+    <view class="action-button edit-button" bindtap="goToEditProfile">
+        编辑资料
+    </view>
+
+    <view class="action-button logout-button" bindtap="handleLogout">
+        退出登录
+    </view>
+
+    <view class="action-button delete-button" bindtap="goToDeleteAccount">
+        注销账号
+    </view>
+</view>

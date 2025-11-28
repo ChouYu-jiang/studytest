@@ -1,0 +1,89 @@
+.settings-page {
+  padding: 32rpx;
+  background: #f7f8ff;
+  min-height: 100vh;
+}
+
+.section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 12rpx 32rpx rgba(92, 106, 196, 0.08);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1e2554;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12rpx 0;
+}
+
+.slider-label {
+  font-size: 28rpx;
+  color: #5c6485;
+}
+
+.slider-value {
+  font-size: 28rpx;
+  color: #5c6ac4;
+  font-weight: 600;
+}
+
+slider {
+  margin-top: 6rpx;
+}
+
+.track-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  background: #f7f8ff;
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.track-name {
+  font-size: 30rpx;
+  color: #1f2667;
+  font-weight: 600;
+}
+
+.track-desc {
+  font-size: 26rpx;
+  color: #8087b3;
+}
+
+.section-tip {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #9aa1c5;
+}
+

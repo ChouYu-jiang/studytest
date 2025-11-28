@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="title">知识问答系统</view>
+
+  <view class="role-switch">
+    <view class="role-item {{role === 'student' ? 'active' : ''}}" bindtap="switchRole" data-role="student">我是学生</view>
+    <view class="role-item {{role === 'teacher' ? 'active' : ''}}" bindtap="switchRole" data-role="teacher">我是教师</view>
+  </view>
+
+  <view class="form-area">
+    <view class="input-group">
+      <text class="label">账号</text>
+      <input class="input"
+             placeholder="请输入账号"
+             value="{{username}}"
+             bindinput="onInput"
+             data-field="username"
+             confirm-type="next" />
+    </view>
+    <view class="input-group">
+      <text class="label">密码</text>
+      <input class="input"
+             password="true"
+             placeholder="请输入密码"
+             bindinput="onInput"
+             data-field="password"
+             confirm-type="done"
+             bindconfirm="handleLogin" />
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <button class="btn-login" bindtap="handleLogin">登 录</button>
+    <button class="btn-register" bindtap="handleRegister">注册新账号</button>
+  </view>
+</view>

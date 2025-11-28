@@ -1,0 +1,139 @@
+/* pages/pointsDetail/pointsDetail.wxss */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f7ff 0%, #eef1fb 100%);
+  padding: 40rpx 30rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.header-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx;
+  border-radius: 28rpx;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20rpx 40rpx rgba(102, 126, 234, 0.3);
+  margin-bottom: 30rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.summary-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.summary-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.summary-value {
+  font-size: 46rpx;
+  font-weight: bold;
+}
+
+.summary-value.earn {
+  color: #4caf50;
+}
+
+.summary-value.consume {
+  color: #f44336;
+}
+
+.detail-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28rpx;
+  padding: 30rpx;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.08);
+}
+
+.detail-columns {
+  display: flex;
+  gap: 24rpx;
+}
+
+.detail-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.column-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-card {
+  width: 100%;
+  min-height: 220rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 10rpx 24rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.detail-source {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.detail-points {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin: 12rpx 0;
+}
+
+.detail-points.earn {
+  color: #4caf50;
+}
+
+.detail-points.consume {
+  color: #f44336;
+}
+
+.detail-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #aaa;
+  font-size: 24rpx;
+  padding: 20rpx 0;
+}

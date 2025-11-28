@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="header-card">
+    <text class="header-title">我的成就</text>
+    <text class="header-subtitle">解锁成就收集更多奖励</text>
+  </view>
+
+  <view class="achievement-grid">
+    <view class="achievement-card {{item.status === 'UNLOCKED' ? 'unlocked' : ''}}" wx:for="{{achievements}}" wx:key="id">
+      <view class="card-icon">{{item.icon || '🏅'}}</view>
+      <text class="card-title">{{item.title}}</text>
+      <text class="card-desc">{{item.description || '成就描述待完善'}}</text>
+      <text class="card-meta">奖励 {{item.pointsReward || 0}} 积分</text>
+      <view class="card-status {{item.status === 'UNLOCKED' ? 'status-ok' : ''}}">
+        {{item.status === 'UNLOCKED' ? '已解锁' : '未解锁'}}
+      </view>
+    </view>
+
+    <view class="empty-text" wx:if="{{achievements.length === 0}}">
+      暂无成就记录
+    </view>
+  </view>
+</view>
+

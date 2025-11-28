@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="card">
+    <text class="title">注销账号</text>
+    <text class="desc">注销后将删除当前账号下的积分、成就、签到记录等所有数据且无法恢复，请谨慎操作。</text>
+
+    <view class="input-group">
+      <text class="label">登录密码</text>
+      <input
+        class="password-input"
+        type="password"
+        placeholder="请输入当前账号的登录密码"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view class="countdown" wx:if="{{password}}">
+      <block wx:if="{{!canConfirm}}">
+        <text>请等待 {{countdown}} 秒后才能确认注销</text>
+      </block>
+      <block wx:else>
+        <text>倒计时结束，可以执行注销操作</text>
+      </block>
+    </view>
+
+    <button class="confirm-btn" bindtap="confirmDelete" disabled="{{!canConfirm || loading}}">
+      <block wx:if="{{loading}}">正在注销...</block>
+      <block wx:elif="{{canConfirm}}">确认注销</block>
+      <block wx:else>确认注销 ({{countdown}}s)</block>
+    </button>
+  </view>
+</view>
+

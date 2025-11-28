@@ -1,0 +1,48 @@
+<!--pages/continuousQuiz/continuousQuiz.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">连续答题</text>
+    <text class="subtitle">答对即可获得20积分</text>
+  </view>
+
+  <view class="challenge-area">
+    <view class="challenge-wrapper" wx:if="{{question}}">
+      <view class="quiz-card">
+        <view class="question-title">
+          <text>{{question.title}}</text>
+        </view>
+
+        <view class="options-list">
+          <view class="option-item {{showResult && selectedAnswer === 'A' ? (isCorrect ? 'correct' : 'wrong') : ''}} {{showResult && question.answer === 'A' ? 'answer' : ''}}" 
+                data-option="A" bindtap="selectOption">
+            <text class="option-label">A</text>
+            <text>{{question.optionA}}</text>
+          </view>
+          <view class="option-item {{showResult && selectedAnswer === 'B' ? (isCorrect ? 'correct' : 'wrong') : ''}} {{showResult && question.answer === 'B' ? 'answer' : ''}}" 
+                data-option="B" bindtap="selectOption">
+            <text class="option-label">B</text>
+            <text>{{question.optionB}}</text>
+          </view>
+          <view class="option-item {{showResult && selectedAnswer === 'C' ? (isCorrect ? 'correct' : 'wrong') : ''}} {{showResult && question.answer === 'C' ? 'answer' : ''}}" 
+                data-option="C" bindtap="selectOption">
+            <text class="option-label">C</text>
+            <text>{{question.optionC}}</text>
+          </view>
+          <view class="option-item {{showResult && selectedAnswer === 'D' ? (isCorrect ? 'correct' : 'wrong') : ''}} {{showResult && question.answer === 'D' ? 'answer' : ''}}" 
+                data-option="D" bindtap="selectOption">
+            <text class="option-label">D</text>
+            <text>{{question.optionD}}</text>
+          </view>
+        </view>
+
+        <view class="result-actions" wx:if="{{showResult}}">
+          <button class="action-btn next-btn" bindtap="nextQuestion">再答一题</button>
+          <button class="action-btn back-btn" bindtap="goBack">返回</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-text" wx:else>正在加载题目...</view>
+  </view>
+</view>
+

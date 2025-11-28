@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="header-card">
+    <text class="header-title">成就管理</text>
+    <text class="header-subtitle">解锁成就收集更多奖励</text>
+  </view>
+
+  <view class="achievement-grid">
+    <view class="achievement-card" wx:for="{{achievements}}" wx:key="id">
+      <view class="card-icon">{{item.icon || '🏅'}}</view>
+      <text class="card-title">{{item.title}}</text>
+      <text class="card-desc">{{item.description || '暂无描述'}}</text>
+      <text class="card-meta">奖励 {{item.pointsReward || 0}} 积分</text>
+      <view class="actions">
+        <button class="action-btn" data-mode="replace" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="openTemplateModal">替换成就</button>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{achievements.length === 0}}">
+      暂无成就，请点击下方“新增成就”
+    </view>
+  </view>
+
+  <view class="add-btn-wrapper">
+    <button class="create-btn" data-mode="create" bindtap="openTemplateModal">新增成就</button>
+    <button class="offline-btn" bindtap="openOffModal">下架成就</button>
+  </view>
+
+  <!-- 模板选择弹窗 -->
+  <view class="modal" wx:if="{{showTemplateModal}}" bindtap="closeTemplateModal">
+    <view class="modal-content large" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">从模板{{templateMode === 'replace' ? '替换' : '添加'}}成就</text>
+        <text class="close" bindtap="closeTemplateModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="tips" wx:if="{{templateMode === 'replace'}}">当前替换：{{targetTitle}}</view>
+        <view class="template-grid">
+          <view class="template-card" wx:for="{{templates}}" wx:key="code" data-code="{{item.code}}" bindtap="selectTemplate">
+            <view class="template-icon">{{item.icon}}</view>
+            <view class="template-title">{{item.title}}</view>
+            <view class="template-desc">{{item.description}}</view>
+            <view class="template-meta">奖励 {{item.pointsReward}} 分</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下架成就弹窗 -->
+  <view class="modal" wx:if="{{showOffModal}}" bindtap="closeOffModal">
+    <view class="modal-content large" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">下架成就</text>
+        <text class="close" bindtap="closeOffModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="tips">请选择需要下架的成就</view>
+        <view class="off-list">
+          <view class="off-item" wx:for="{{achievements}}" wx:key="id">
+            <view class="off-info">
+              <text class="off-title">{{item.title}}</text>
+              <text class="off-desc">{{item.description || '暂无描述'}}</text>
+            </view>
+            <button class="off-btn" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="confirmOffline">下架</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

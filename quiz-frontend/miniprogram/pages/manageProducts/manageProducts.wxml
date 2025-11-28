@@ -1,0 +1,56 @@
+<view class="manage-container">
+  <view class="tip-card">
+    <text class="tip-title">商品库存管理</text>
+    <text class="tip-desc">切换开关即可标记库存是否充足，状态会实时同步到积分商城。</text>
+  </view>
+
+  <view class="product-list">
+    <block wx:for="{{products}}" wx:key="id">
+      <view class="product-row">
+        <view class="row-main">
+          <view>
+            <view class="row-name">{{item.name}}</view>
+            <view class="row-meta">
+              <text class="meta-points">{{item.points}} 积分</text>
+              <text class="meta-status {{item.stockStatus === 'SHORTAGE' ? 'warn' : 'ok'}}">
+                {{item.stockStatus === 'SHORTAGE' ? '库存不足' : '库存充足'}}
+              </text>
+            </view>
+          </view>
+          <switch
+            class="stock-switch"
+            checked="{{item.stockStatus !== 'SHORTAGE'}}"
+            data-id="{{item.id}}"
+            bindchange="toggleStockStatus"
+            color="#5340ff"
+          />
+        </view>
+        <view class="row-extra">
+          <view class="icon-preview">
+            <image wx:if="{{item.iconType === 'image'}}" src="{{item.imageUrl}}" mode="aspectFill"></image>
+            <text wx:else>{{item.imageUrl || '🎁'}}</text>
+          </view>
+          <view class="icon-ops">
+            <input
+              class="icon-input"
+              placeholder="输入emoji"
+              maxlength="20"
+              data-id="{{item.id}}"
+              value="{{iconInputs[item.id] || ''}}"
+              bindinput="handleIconInput"
+            />
+            <view class="icon-buttons">
+              <button class="text-btn" data-id="{{item.id}}" bindtap="applyInput">应用输入</button>
+              <button class="icon-btn" data-id="{{item.id}}" bindtap="uploadIcon">上传图片</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-tip" wx:if="{{!products.length}}">
+      暂无商品，请联系管理员添加
+    </view>
+  </view>
+</view>
+
